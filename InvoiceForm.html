@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Skyline Solutions - Invoice Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h2>Skyline Solutions - Invoice Generator</h2>
+    <p>Fill out the form below to generate a professional invoice.</p>
+    <form action="/generate" method="post">
+        <label>Client Name:</label>
+        <input type="text" name="client_name" required>
+
+        <label>Client Email:</label>
+        <input type="email" name="client_email" required>
+
+        <h3>Invoice Items:</h3>
+        {% for i in range(1, 6) %}
+        <fieldset>
+            <legend>Item {{ i }}</legend>
+            <label>Description:</label>
+            <input type="text" name="description{{ i }}">
+            <label>Quantity:</label>
+            <input type="number" name="quantity{{ i }}" min="1">
+            <label>Price:</label>
+            <input type="number" step="0.01" name="price{{ i }}">
+        </fieldset>
+        {% endfor %}
+
+        <input type="submit" value="Generate Invoice">
+    </form>
+</body>
+
+</html>
